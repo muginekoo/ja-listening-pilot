@@ -245,7 +245,7 @@ function header(){
 const choose=(value,label)=>'<label class="device">'+ico(value)+'<span>'+label+'</span><input type="radio" name="device" value="'+value+'"></label>';
 function start(){
  const note=isDemo?'動作確認用です。回答は送信されません。':'完了後、回答コードを依頼元の回答欄に貼り付けてください。';
- const details='<details><summary>調査の目的と回答の取り扱い</summary><p>日本語の合成音声で話す速さの違いがどう聞こえるかを調べます。参加は任意です。途中でやめる場合は、このタブを閉じてください。録音は行いません。</p><p>本番の回答、聞き直し、再生トラブル、使用した機器の種類、任意の記述をこのタブに一時保存します。氏名や連絡先は入力しないでください。'+(isDemo?'これは試用版です。回答は研究用の集計には含まれません。':'最後に回答コードをご自身で提出した場合に限り、回答を研究とその成果の発表に使用します。回答コードには自由記述も含まれます。詳細は依頼元の調査説明をご確認ください。')+'</p></details>';
+ const details='<details><summary>調査の目的と参加条件</summary><p>日本語の合成音声で、話す速さの違いがどう聞こえるかを調べます。</p><p>日本語を母語とする方が対象です。パソコンにイヤホンまたはヘッドホンをつないでお聞きください。</p></details>';
  wrap('<div class="hero"><div><h1>日本語の聞き比べ</h1><div class="meta"><span>'+ico('time')+'約5分</span><span>'+ico('list')+'練習1問・本番7問</span></div><p>同じ文を音声①、音声②の順に聞きます。話す速さがどこで違ったか、どちらが速かったかをお答えください。</p></div>'+$('#art').innerHTML+'</div>'+
  '<h2 id="equipment">何を使って聞きますか？</h2><p class="sub">静かな場所で、練習中に音量を調整してください。本番では同じ音量でお聞きください。</p>'+
  '<div class="devices" role="radiogroup" aria-labelledby="equipment">'+choose('earphones','イヤホン')+choose('phones','ヘッドホン')+'</div>'+
