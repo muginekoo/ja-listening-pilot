@@ -82,6 +82,20 @@ input{accent-color:var(--accent);height:19px;width:19px;margin:0;flex-shrink:0}
 .circle{display:grid;place-items:center;border-radius:50%;width:92px;height:92px;background:var(--pale);color:var(--accent);margin-bottom:10px}
 .circle svg{width:42px;height:42px}
 .circle.good{color:var(--green);background:#e1f6ef}
+.finish{padding:0 0 8px;gap:8px}
+.finish .circle{width:62px;height:62px;margin-bottom:3px}
+.finish .circle svg{width:32px;height:32px}
+.finish .primary{margin-top:11px}
+.filename{font:500 .9rem/1.6 ui-monospace,Menlo,monospace;color:var(--dim);overflow-wrap:anywhere}
+#downloadStatus{text-align:center;color:var(--green)}
+#downloadStatus.alert{color:#8f3417}
+.handin h2{font-size:1.04rem;margin:0;color:var(--ink)}
+.handin ol{padding-left:1.6em;margin:6px 0}
+.handin p{margin:0;font-size:.86rem}
+#fallback{border-top:1px solid var(--line);padding-top:7px}
+#fallback summary{font-size:.92rem}
+#fallback .nav{margin-top:10px}
+#fallback label{font-size:.91rem}
 .question{font-size:1.24rem;margin:0 0 15px}
 .opts{gap:9px;align-items:stretch}
 .opts button{font-weight:550}
@@ -139,6 +153,10 @@ footer{justify-content:center;gap:2px 15px}
 .playState{min-height:26px;font-size:.88rem}
 }
 @media(max-width:520px){
+#download{font-size:.91rem;padding-inline:7px;gap:3px}
+.finish p,.handin{font-size:.9rem}
+.finish .circle{width:50px;height:50px}
+.finish h1{font-size:1.21rem}
 .hero{display:block;position:relative;min-height:0;padding:24px 20px 18px}
 .hero .meta{gap:10px;font-size:.82rem}
 .hero>svg{position:absolute;top:10px;right:5px;width:24%;max-width:104px}
@@ -207,7 +225,7 @@ const main=$('#app'),help=$('#manual');
 $('#demo').hidden=!isDemo;
 $('#help').onclick=()=>help.showModal();
 $('#closeHelp').onclick=()=>help.close();
-$('#returnInfo').textContent=isDemo?'試用版の回答は送信されません。最後に、テスト用の回答データを確認できます。':'最後に回答コードをコピーして、依頼元の回答欄に貼り付けてください。回答は自動送信されません。';
+$('#returnInfo').textContent=isDemo?'試用版の回答は送信されません。最後に、テスト用の回答データを確認できます。':'回答後にCSVファイルをダウンロードし、クラウドワークスの作業フォームに添付して提出してください。回答は自動送信されません。';
 const iconPaths={
  time:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
  list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>',
@@ -244,7 +262,7 @@ function header(){
 }
 const choose=(value,label)=>'<label class="device">'+ico(value)+'<span>'+label+'</span><input type="radio" name="device" value="'+value+'"></label>';
 function start(){
- const note=isDemo?'動作確認用です。回答は送信されません。':'完了後、回答コードを依頼元の回答欄に貼り付けてください。';
+ const note=isDemo?'動作確認用です。回答は送信されません。':'最後に回答ファイル（CSV）をダウンロードして提出します。';
  const details='<details><summary>調査の目的と参加条件</summary><p>日本語の合成音声で、話す速さの違いがどう聞こえるかを調べます。</p><p>日本語を母語とする方が対象です。パソコンにイヤホンまたはヘッドホンをつないでお聞きください。</p></details>';
  wrap('<div class="hero"><div><h1>日本語の聞き比べ</h1><div class="meta"><span>'+ico('time')+'約5分</span><span>'+ico('list')+'練習1問・本番7問</span></div><p>同じ文を音声①、音声②の順に聞きます。話す速さがどこで違ったか、どちらが速かったかをお答えください。</p></div>'+$('#art').innerHTML+'</div>'+
  '<h2 id="equipment">何を使って聞きますか？</h2><p class="sub">静かな場所で、練習中に音量を調整してください。本番では同じ音量でお聞きください。</p>'+
@@ -416,18 +434,62 @@ function note(){
  $('#next').onclick=nextTrial;
 }
 function cue(){
- wrap('<span class="tag">最後の質問</span><h1 class="question" style="margin-top:20px"><label for="memo">話す速さを比べるとき、何を手がかりにしましたか？</label></h1><p class="sub">任意です。思い当たることがあれば、自由にお書きください。</p><textarea id="memo" rows="4" maxlength="240" placeholder="氏名や連絡先は入力しないでください"></textarea><div class="nav"><span class="small">次の画面で回答コードが表示されます。</span><button class="primary" id="end">回答を終える</button></div>');
+ wrap('<span class="tag">最後の質問</span><h1 class="question" style="margin-top:20px"><label for="memo">話す速さを比べるとき、何を手がかりにしましたか？</label></h1><p class="sub">任意です。思い当たることがあれば、自由にお書きください。</p><textarea id="memo" rows="4" maxlength="240" placeholder="氏名や連絡先は入力しないでください"></textarea><div class="nav"><span class="small">次の画面で回答ファイル（CSV）をダウンロードできます。</span><button class="primary" id="end">回答を終える</button></div>');
  $('#memo').value=s.cue;$('#memo').oninput=e=>{s.cue=e.target.value;save()};
  $('#end').onclick=()=>setStep('finish');
 }
+// One record per scored trial. Keep opaque IDs textual even in spreadsheet viewers.
+// Free text always carries one reversible apostrophe when present.
+function responseCsv(obj){
+ const fields=['version','mode','form_id','trial_no','trial_id','first_position','first_speed',
+  'replay','final_position','final_speed','interruptions','device','note','cue'];
+ const textCell=value=>value?"'"+value:'';
+ const quote=value=>'"'+String(value).replace(/"/g,'""')+'"';
+ if(obj.rows.length!==total || obj.rows.some((row,i)=>row.length!==8 || row[0]!==pack.items[i+1].id)){
+  throw new Error('incomplete response');
+ }
+ const lines=obj.rows.map(([id,fp,fs,replay,p,speed,note,errors],i)=>
+  [obj.v,obj.mode,'F-'+obj.form,i+1,'T-'+id,fp,fs,replay,p,speed,errors,obj.device,
+   textCell(note),textCell(i===total-1?obj.cue:'')].map(quote).join(','));
+ return '\uFEFF'+[fields.join(','),...lines].join('\r\n')+'\r\n';
+}
 function finish(){
  const obj={v:pack.v,mode:pack.mode,form:pack.form,rows:s.rows,cue:s.cue,device:s.device};
- const json=JSON.stringify(obj);
- const code=(isDemo?'J1T.':'J1R.')+btoa(String.fromCharCode(...new TextEncoder().encode(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'');
- wrap('<div class="center"><div class="circle good">'+ico('check')+'</div><h1>'+(isDemo?'試用が終わりました':'7問すべてに回答しました')+'</h1><p>'+(isDemo?'試用版のデータです。送信はされていません。':'下の回答コードをコピーして、依頼元の回答欄に貼り付けてください。<br>このページでは自動送信されません。')+'</p></div>'+
- '<h2><label for="code">回答コード</label></h2><textarea id="code" rows="3" class="code" readonly spellcheck="false"></textarea><div class="small">このコードには自由記述を含む回答内容が入っています。'+(isDemo?'提出は不要です。':'依頼元以外に共有しないでください。')+'</div>'+
- '<div class="nav"><button id="backup" class="secondary">'+ico('file')+'回答を保存（JSON）</button><button class="primary" id="copy">'+ico('copy')+'回答コードをコピー</button></div><div role="status" id="result"></div>'+
- (isDemo?'<button class="plain" id="restart">試用版をもう一度試す</button>':''));
+ const name=(isDemo?'try_':'response_')+pack.form+'.csv';
+ const submit=isDemo?'試用版のファイルです。提出は不要です。':
+  '回答はまだ提出されていません。下のボタンでファイルを保存してください。';
+ wrap('<div class="center finish"><div class="circle good">'+ico('check')+'</div>'+
+  '<h1>'+(isDemo?'試用が終わりました':'7問すべてに回答しました')+'</h1><p>'+submit+'</p>'+
+  '<button class="primary" id="download">'+ico('file')+'回答ファイルをダウンロード（CSV）</button>'+
+  '<code class="filename">'+esc(name)+'</code></div>'+
+  '<div id="downloadStatus" role="status" class="small" hidden></div>'+
+  (isDemo?'':'<section class="notice handin"><h2>ファイルの提出方法</h2>'+
+   '<ol><li>クラウドワークスの作業フォームに戻ります。</li>'+
+   '<li>「ファイル添付」で、保存したCSVファイルを選びます。</li>'+
+   '<li>「作業を完了する」を押して提出します。</li></ol>'+
+   '<p>CSVファイルは開いたり編集したりせず、そのまま添付してください。</p></section>')+
+  '<p class="small">'+(isDemo?'':'提出が終わるまで、このタブを閉じないでください。')+'ファイルには自由記述も含まれます。</p>'+
+  '<details id="fallback"><summary>'+(isDemo?'予備の回答コードを確認する':'ファイルを提出できない場合')+'</summary>'+
+  '<p>'+(isDemo?'試用版の回答コードです。':'クラウドワークスで依頼者にご連絡ください。回答コードでの提出を案内された場合のみ、下のコードをお使いください。')+'</p>'+
+  '<label for="code">回答コード（予備）</label><textarea id="code" rows="3" class="code" readonly spellcheck="false"></textarea>'+
+  '<div class="nav"><button class="secondary" id="copy">'+ico('copy')+'回答コードをコピー</button></div><div role="status" id="result"></div></details>'+
+  (isDemo?'<button class="plain" id="restart">試用版をもう一度試す</button>':''));
+ $('#download').onclick=()=>{
+  const status=$('#downloadStatus');
+  status.hidden=false;
+  try{
+   const blob=new Blob([responseCsv(obj)],{type:'text/csv;charset=utf-8'});
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download=name;
+   document.body.appendChild(a);
+   try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+   status.textContent='ダウンロード先にCSVファイルがあるかご確認ください。';
+  }catch{
+   status.className='notice alert';
+   status.textContent='ファイルを作成できませんでした。タブを閉じずに、依頼者にご連絡ください。';
+  }
+ };
+ const code=(isDemo?'J1T.':'J1R.')+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'');
  const field=$('#code');field.value=code;
  $('#copy').onclick=async()=>{
   let copied=false;
@@ -435,13 +497,7 @@ function finish(){
    field.focus();field.select();try{copied=document.execCommand('copy')}catch{}
   }
   $('#result').className='notice';
-  $('#result').textContent=copied?'コピーしました。'+(isDemo?'':'依頼元の回答欄に貼り付けて提出してください。'):'選択されたコード全体を手動でコピーしてください。';
- };
- $('#backup').onclick=()=>{
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([json],{type:'application/json;charset=utf-8'}));
-  a.download=(isDemo?'try-':'response-')+pack.form+'.json';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  $('#result').textContent=copied?'回答コードをコピーしました。':'選択されたコード全体を手動でコピーしてください。';
  };
  if(isDemo)$('#restart').onclick=()=>{s=initial();setStep('start')};
 }

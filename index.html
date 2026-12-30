@@ -78,6 +78,20 @@ input{accent-color:var(--accent);height:19px;width:19px;margin:0;flex-shrink:0}
 .circle{display:grid;place-items:center;border-radius:50%;width:92px;height:92px;background:var(--pale);color:var(--accent);margin-bottom:10px}
 .circle svg{width:42px;height:42px}
 .circle.good{color:var(--green);background:#e1f6ef}
+.finish{padding:0 0 8px;gap:8px}
+.finish .circle{width:62px;height:62px;margin-bottom:3px}
+.finish .circle svg{width:32px;height:32px}
+.finish .primary{margin-top:11px}
+.filename{font:500 .9rem/1.6 ui-monospace,Menlo,monospace;color:var(--dim);overflow-wrap:anywhere}
+#downloadStatus{text-align:center;color:var(--green)}
+#downloadStatus.alert{color:#8f3417}
+.handin h2{font-size:1.04rem;margin:0;color:var(--ink)}
+.handin ol{padding-left:1.6em;margin:6px 0}
+.handin p{margin:0;font-size:.86rem}
+#fallback{border-top:1px solid var(--line);padding-top:7px}
+#fallback summary{font-size:.92rem}
+#fallback .nav{margin-top:10px}
+#fallback label{font-size:.91rem}
 .question{font-size:1.24rem;margin:0 0 15px}
 .opts{gap:9px;align-items:stretch}
 .opts button{font-weight:550}
@@ -135,6 +149,10 @@ footer{justify-content:center;gap:2px 15px}
 .playState{min-height:26px;font-size:.88rem}
 }
 @media(max-width:520px){
+#download{font-size:.91rem;padding-inline:7px;gap:3px}
+.finish p,.handin{font-size:.9rem}
+.finish .circle{width:50px;height:50px}
+.finish h1{font-size:1.21rem}
 .hero{display:block;position:relative;min-height:0;padding:24px 20px 18px}
 .hero .meta{gap:10px;font-size:.82rem}
 .hero>svg{position:absolute;top:10px;right:5px;width:24%;max-width:104px}
