@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>日本語の聞き比べ</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1d2341;--sub:#545e7c;--indigo:#5147c6;--deep:#38309a;--tint:#edecff;--line:#dfe3f0;--soft:#f6f7fc;--green:#14745f}
+body{margin:0 auto;width:min(940px,calc(100% - 56px));min-height:100vh;background:#f4f5fa;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;letter-spacing:.015em;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--indigo);touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 19px;font-weight:650;line-height:1.55;border:1.5px solid transparent;border-radius:12px;background:none;transition:border-color .1s}
+button:disabled,select:disabled{cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e99348;outline-offset:3px}
+h1:focus{outline:none}
+#prompt,.hero p{text-wrap:balance}
+#prompt:not(:has(.substep)){max-width:32em}
+h1,h2,p{margin:0;line-break:strict}
+h1{font-size:clamp(25px,3vw,34px);line-height:1.45;letter-spacing:.02em}
+h2{font-size:18px;line-height:1.55}
+svg{display:block;flex-shrink:0}
+header,footer,.brand,.tools,.bar,.sequence,.clip,.kicker,.set,.device,.devices,.soundcheck,.setup h2,.locknote,#playStatus{display:flex;align-items:center}
+header,footer,.bar{justify-content:space-between}
+header{height:80px;padding-inline:4px}
+.brand{font-size:18px;letter-spacing:.04em;font-weight:750;gap:12px}
+.tools{gap:20px}
+ .unusedBadge,.substep,.tag{font-weight:700;color:var(--deep);background:var(--tint);border-radius:8px;display:inline-block}
+ .unusedBadge,.substep{font-size:13px;letter-spacing:.05em;padding:3px 10px}
+ .unusedBadge{background:#e5e5fb}
+#help span{border:1.6px solid currentColor;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;font:600 13px/1 system-ui}
+main,dialog{background:white;border-radius:24px;border:1px solid #e4e6f0;box-shadow:0 12px 40px #27265909,0 2px 6px #27265903;padding:32px 42px}
+footer{padding:18px 6px 26px;color:#686e86;font-size:12px;gap:8px;flex-wrap:wrap}
+.muted,.small,.hint,.wait,.link{color:var(--sub)}
+.small,.link,.muted,.hint{font-size:14px}
+.primary:not(:disabled){box-shadow:0 3px 7px #342f991a}
+.primary{color:white;background:var(--indigo)}
+.primary:enabled:hover{background:#4337b4}
+.primary:disabled{background:#e5e8f1;color:#747d95}
+.secondary{border-color:#b7b6ee;color:var(--deep);background:#fafaff}
+.secondary:disabled{background:#fbfbfd;border-color:var(--line);color:#72798e}
+.secondary:enabled:hover,.device:hover,.options button:enabled:hover{background:#f3f2ff;border-color:#938de1}
+.link{border:none;min-height:34px;padding:4px 0;font-weight:500;gap:7px}
+.link:enabled:hover{color:var(--deep);text-decoration:underline;text-underline-offset:.2em}
+.hero{display:grid;grid-template-columns:1fr 192px;gap:22px;align-items:center}
+.hero>svg{width:100%;margin:auto}
+.kicker{gap:12px;color:var(--indigo);font-size:14px;font-weight:700;margin-bottom:8px}
+.kicker span{width:4px;height:4px;background:currentColor;border-radius:50%}
+.hero p{margin-top:9px;max-width:35em}
+.notice{color:var(--sub);margin-top:14px;font-size:14px}
+.setup{margin-top:24px}
+.setup h2{gap:10px}
+.setup i{font:700 14px/26px system-ui;min-width:26px;text-align:center;background:var(--tint);color:var(--deep);border-radius:8px}
+.devices,.soundcheck{gap:12px;margin:12px 0 0 36px}
+.device{gap:11px;padding:10px 18px;font-weight:600;min-height:52px;cursor:pointer;flex:1}
+.device input{margin:0 5px 0 0;width:18px;height:18px;flex-shrink:0}
+.device,.options button{border:1.5px solid #c9cfe1;border-radius:12px;background:white}
+.device:has(input:checked),.options button[aria-pressed=true],.options button[aria-pressed=true]:hover{border-color:var(--indigo);box-shadow:inset 0 0 0 1px var(--indigo);background:var(--tint);color:var(--deep)}
+.soundcheck{gap:17px}
+.soundcheck button{min-width:186px}
+.startbar{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+#begin{min-width:218px}
+.set{gap:10px;color:var(--sub);font-size:14px}
+select{font-weight:650;letter-spacing:.03em;padding:6px 15px;border:1px solid #c9cfe1;border-radius:9px;background:white;min-height:38px}
+.endnote{margin-top:10px;text-align:right;font-size:13px}
+.progress{margin:0 0 18px}
+.tag{padding:5px 12px;font-size:15px;font-variant-numeric:tabular-nums}
+.tag small{font-weight:500}
+.track{display:flex;gap:5px}
+.track i{display:block;height:6px;width:20px;border-radius:3px;background:#e7e9f4}
+.track i.done{background:var(--indigo)}
+.track i.here{background:#afaaed}
+.track i:nth-child(6){margin-left:7px}
+#pair{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;background:var(--soft);border:1px solid #e9ebf6;border-radius:16px}
+.sequence{gap:14px;color:#8890ac}
+.clip{background:white;border:1px solid #dfe3ef;padding:10px 21px;gap:9px;min-height:48px;line-height:1.4;border-radius:11px;color:var(--ink);font-weight:700;font-size:18px}
+.clip[aria-current]{background:var(--indigo);border-color:var(--indigo);color:white;box-shadow:0 0 0 4px #dfdef7}
+#playStatus{font-size:15px;font-weight:650;color:var(--indigo);gap:7px;padding-right:10px}
+#pair[data-phase=done] #playStatus{color:var(--green)}
+#prompt{margin-top:25px;font-size:20px;line-height:1.65;letter-spacing:.005em}
+.substep{margin-right:11px;vertical-align:2px;white-space:nowrap;line-height:1.6}
+.hint{margin-top:6px}
+.wait{padding:20px 0 34px;font-size:15px}
+#choices{margin-top:18px}
+#choices section+section{margin-top:17px}
+.phrase{font-size:18px;letter-spacing:.03em;margin:0 0 7px}
+.options{display:grid;gap:10px}
+.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.four button{min-height:60px;font-size:17px}
+.scale{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.scale button{font-size:15px;min-height:50px;padding:8px 1px}
+.options button:disabled{background:var(--soft);color:#6b7289;border-color:var(--line)}
+.actions{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;gap:12px}
+.locknote{gap:8px}
+.locknote svg{width:17px}
+#lock,#confirm{min-width:180px}
+.replayinfo{margin-top:9px}
+.technical{display:flex;margin-top:12px;color:#606984;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:#9ea6be;font-size:13px}
+.center{text-align:center;padding:35px 0}
+.center p{margin:16px auto 24px}
+.center .muted{margin:16px auto}
+.center .secondline{display:flex;margin:14px auto 0}
+.bigicon{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 24px;border-radius:50%;background:var(--tint);color:var(--indigo)}
+.bigicon svg{width:32px;height:32px}
+#warning{padding:12px;font-size:14px}
+dialog{color:inherit;width:min(590px,94%);padding:30px}
+dialog::backdrop{background:#17173863}
+dialog .bar{margin-top:20px}
+ol{font-size:15px;padding-left:1.3em} li{margin-bottom:10px}
+@media(min-width:861px) and (max-height:810px){
+ header{height:62px}main{padding:23px 34px}footer{padding:12px 4px}
+ .hero{grid-template-columns:1fr 160px}.setup{margin-top:17px}.devices,.soundcheck{margin-top:9px}
+ .progress{margin-bottom:14px}.startbar,.actions{margin-top:18px;padding-top:15px}
+ #pair{padding:11px 15px}#prompt{margin-top:16px;font-size:19px}#choices{margin-top:14px}
+ .scale button{min-height:45px}#choices section+section{margin-top:10px}.technical{margin-top:7px}
+}
+@media(max-width:860px){
+ body{width:min(100% - 30px,780px)}header{height:68px}main{padding:24px}
+ .hero{grid-template-columns:1fr 140px}.clip{padding:10px 13px}.sequence{gap:8px}
+ .scale{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #prompt{font-size:18px}.soundcheck{align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media(max-width:640px){
+ body{width:calc(100% - 20px);font-size:15px}.brand{font-size:14px;gap:7px}.brand svg{width:29px;height:29px}
+ header{height:60px}.tools{gap:10px} .unusedBadge{font-size:11px;padding:3px 6px}#help{font-size:12px;gap:4px}
+ main{padding:18px 15px;border-radius:18px}.hero{grid-template-columns:1fr}.hero>svg{display:none}
+ .devices,.soundcheck{margin-left:0}.devices{gap:6px}.device{padding:7px;gap:6px;justify-content:center;font-size:14px}.device svg{display:none}
+ .setup h2{font-size:16px;align-items:flex-start}.setup{margin-top:20px}
+ button{padding:10px 12px;font-size:14px}.actions,.startbar,#pair{flex-direction:column;align-items:stretch}
+ .actions .primary,.startbar .primary{min-width:0}.startbar{gap:14px}
+ .sequence,.set,#playStatus{justify-content:center}.clip{font-size:16px}.sequence .clip{flex:1;justify-content:center}
+ .track{gap:3px}.track i{width:10px}.track i:nth-child(6){margin-left:3px}
+ .tag{font-size:13px}.progress .muted{font-size:12px}.four{grid-template-columns:1fr;gap:8px}.four button{font-size:15px;min-height:45px}
+ .scale button{font-size:13px}.scale{gap:5px}#prompt{margin-top:16px;font-size:17px}.phrase{font-size:16px}
+ .technical,.small,.hint{font-size:12px}.endnote{text-align:left}
+ footer{font-size:11px}.actions{margin-top:18px}.center{padding:16px 0}.center .primary{font-size:13px}
+}
+
+body{max-width:780px}
+main{padding:42px}
+.hero{grid-template-columns:1fr 180px}
+.hero p{margin-top:12px;line-height:1.9}
+form{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+label{display:block;font-size:17px;font-weight:650}
+p.muted{margin-top:5px}
+.entry{display:flex;gap:12px;margin:12px 0}
+input{flex:1;min-width:0;height:54px;border:1.5px solid #989fb6;border-radius:12px;cursor:text;padding:6px 15px;letter-spacing:.14em;font-size:20px}
+input::placeholder{font-size:15px;letter-spacing:.02em}
+#enter{min-width:180px}
+#error{color:#a12729}
+@media(max-width:640px){main{padding:22px}.hero{grid-template-columns:1fr}.entry{flex-direction:column}input{flex:none}}
+</style>
+</head>
+<body>
+<header>  <div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#5147c6"/><path d="M7.5 22v-4a10.5 10.5 0 0 1 21 0v4" fill="none" stroke="white" stroke-width="2.4"/><g fill="white"><rect x="6.3" y="17" width="6.8" height="10.8" rx="3.1"/><rect x="22.9" y="17" width="6.8" height="10.8" rx="3.1"/></g></svg>日本語の聞き比べ</div></header>
+<main>
+<div class="hero"><div>
+<h1>日本語の音声調査</h1>
+<p>日本語を母語とする方を対象に、合成音声の聞こえ方を調べます。</p>
+<p class="muted">静かな場所で、パソコンにイヤホンまたはヘッドホンをつないでお聞きください。</p>
+</div><svg viewBox="0 0 310 234" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="frame" x1="0" x2="0.9" y1="0" y2="0.85"><stop stop-color="#b9bbff"/><stop offset=".45" stop-color="#8688f3"/><stop offset="1" stop-color="#4846bb"/></linearGradient>
+<linearGradient id="pad" x1=".2" y1=".1" x2=".95" y2=".6"><stop stop-color="#434495"/><stop offset=".45" stop-color="#292971"/><stop offset=".92" stop-color="#17184f"/></linearGradient>
+<linearGradient id="shell" x1="0" x2=".8" y1="0" y2=".7"><stop stop-color="#e4e6ff"/><stop offset=".38" stop-color="#acaeff"/><stop offset=".98" stop-color="#696ae3"/></linearGradient>
+<radialGradient id="base"><stop stop-color="#6564c9" stop-opacity=".24"/><stop offset="1" stop-color="#8686db" stop-opacity="0"/></radialGradient>
+<g id="cup">
+<path d="M66 110v29" stroke="#5251b2" stroke-width="15" stroke-linecap="round"/><path d="M63 113v22" stroke="#979af7" stroke-width="5"/>
+<g transform="rotate(-16 77 163)">
+<rect x="75" y="118" width="36" height="87" rx="17" fill="url(#pad)"/>
+<path d="M95 123q10 3 10 16v43q0 11-7 16" stroke="#6668b8" opacity=".58" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<rect x="50" y="125" width="39" height="72" rx="16" fill="url(#frame)"/>
+<rect x="46" y="127" width="33" height="66" rx="16" fill="url(#shell)"/>
+<path d="M51 165v-18q0-12 9-15" stroke="#ebeefe" opacity=".8" stroke-linecap="round" stroke-width="3" fill="none"/>
+</g></g></defs>
+<ellipse cx="153" cy="216" rx="124" ry="12" fill="url(#base)"/>
+<path d="M10 128q76-93 142-72t147 58" stroke="#a9adee" stroke-dasharray="3 7" stroke-linecap="round" fill="none"/>
+<g transform="rotate(-9 156 120)">
+<path d="M66 116a89 89 0 0 1 178 0" fill="none" stroke="#37378e" stroke-width="24" stroke-linecap="round"/>
+<path d="M65 107C72 0 233-7 245 107" fill="none" stroke="url(#frame)" stroke-width="19" stroke-linecap="round"/>
+<path d="M72 71c15-46 72-68 116-51" stroke="#d3d4ff" stroke-width="3.3" stroke-linecap="round" fill="none"/>
+<use href="#cup"/><use href="#cup" transform="translate(310) scale(-1 1)"/>
+</g>
+<path d="M122 123v11m11-24v36m11-47v57m11-38v21m11-53v81m11-60v41m11-27v14" fill="none" stroke="url(#frame)" stroke-width="6.8" stroke-linecap="round"/>
+<g fill="#ff9364"><path d="M251 28q1 14 14 15-13 1-14 15-1-14-14-15 13-1 14-15M33 59q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11"/><circle cx="38" cy="184" r="4.3"/></g>
+<g fill="#797ce0"><circle cx="272" cy="63" r="3.5"/><path d="M288 145q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10"/></g>
+</svg>
+</div>
+<form autocomplete="off">
+<label for="code">参加コード</label>
+<p class="muted" id="where">クラウドワークスの作業フォームにある8文字のコードを入力してください。</p>
+<div class="entry"><input type="text" id="code" aria-describedby="where error" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="24" placeholder="半角英数字8文字">
+<button class="primary" type="submit" id="enter">調査を開く <span aria-hidden="true">→</span></button></div>
+<p role="alert" id="error"></p>
+<p class="small">回答後にCSVファイルをダウンロードし、クラウドワークスで提出します。</p>
+</form>
+<noscript>JavaScript を有効にしてから、もう一度開いてください。</noscript>
+</main>
+<footer><span>音声　VOICEVOX:四国めたん</span><span>文章　ITAコーパス</span></footer>
+<script>
+'use strict';
+const valid = value => typeof value==='string' && /^[a-z][a-z0-9]{7}$/.test(value);
+const accessKey = file => '1b2-study-v3/access/'+file;
+async function route(value){
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')+'.html';
+}
+
+const input=document.querySelector('#code'), note=document.querySelector('#error'), openBtn=document.querySelector('#enter');
+document.querySelector('form').onsubmit=async event=>{
+  event.preventDefault();
+  if(openBtn.disabled)return;
+  const code=input.value.normalize('NFKC').trim().toLowerCase();
+  const invalid='参加コードを確認し、もう一度入力してください。';
+  note.textContent='';
+  if(!valid(code)){ note.textContent=invalid;input.focus();return; }
+  input.disabled=openBtn.disabled=true;
+  openBtn.textContent='確認中…';
+  let navigating=false;
+  try {
+    const target=await route(code);
+    const check=await fetch('./'+target,{method:'HEAD',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+    if(check.status===404){note.textContent=invalid;return;}
+    if(!check.ok)throw Error('offline');
+    try{sessionStorage.setItem(accessKey(target),code);}
+    catch{note.textContent='このタブで進行状況を保存できません。ブラウザのサイトデータの保存を許可してからお試しください。';return;}
+    input.value='';
+    location.replace('./'+target); navigating=true;
+  }catch{
+    note.textContent='調査を開けませんでした。接続を確認し、最新のブラウザでお試しください。';
+  }finally{
+    if(!navigating){
+      input.disabled=openBtn.disabled=false;
+      openBtn.textContent='調査を開く →';input.focus();
+    }
+  }
+};
+</script>
+</body></html>
